@@ -8,7 +8,8 @@
     body { font-family: sans-serif; background:#f5f5f5; padding:20px; }
     .box { max-width:600px; margin:auto; background:#fff; padding:20px; border-radius:12px; }
     h1 { font-size:22px; }
-    .q { margin-bottom:16px; }
+    .q { margin-bottom:20px; }
+    label { display:block; margin:6px 0; cursor:pointer; }
     button { width:100%; padding:12px; font-size:16px; border:none; border-radius:8px; background:#000; color:#fff; }
   </style>
 </head>
@@ -33,23 +34,26 @@ const questions = [
 const app = document.getElementById("app");
 
 function showQuiz(){
-  app.innerHTML = "<h1>請完成以下 10 題</h1>" +
+  app.innerHTML = '<h1>請完成以下 10 題</h1>' +
   questions.map((q,i)=>`
     <div class="q">
-      <strong>Q${i+1}. ${q.q}</strong><br>
-      A. ${q.options[0]}<br>
-      B. ${q.options[1]}<br>
-      C. ${q.options[2]}
+      <strong>Q${i+1}. ${q.q}</strong>
+      ${q.options.map((opt,j)=>`
+        <label>
+          <input type="radio" name="q${i}" value="${String.fromCharCode(65+j)}"> 
+          ${String.fromCharCode(65+j)}. ${opt}
+        </label>
+      `).join('')}
     </div>
-  `).join("") +
-  "<button onclick='showAnswer()'>送出</button>";
+  `).join('') +
+  '<button onclick="showAnswer()">送出</button>';
 }
 
 function showAnswer(){
-  app.innerHTML = "<h1>正確答案</h1>" +
+  app.innerHTML = '<h1>正確答案</h1>' +
   questions.map((q,i)=>`
     <div class="q">Q${i+1}：${q.answer}</div>
-  `).join("");
+  `).join('');
 }
 
 showQuiz();
@@ -57,3 +61,4 @@ showQuiz();
 
 </body>
 </html>
+
